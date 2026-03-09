@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Tanzania Agent-Locator</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Leaflet MarkerCluster CSS -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <!-- Leaflet Routing Machine CSS -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- =====================================================
+     App Shell
+     ===================================================== -->
+<div id="app">
+
+  <!-- ── Header ────────────────────────────────────────── -->
+  <header id="app-header">
+    <div id="header-left">
+      <!-- MapPin icon (Lucide equivalent: bi-geo-alt-fill) -->
+      <i class="bi bi-geo-alt-fill" style="font-size:1.1rem;"></i>
+      <h1>Agent Locator</h1>
+    </div>
+
+    <div id="header-right">
+      <span id="agent-count"></span>
+
+      <!-- Locate Me -->
+      <button id="btn-locate" class="btn-header">
+        <i class="bi bi-crosshair"></i>
+        <span class="btn-label">Locate Me</span>
+      </button>
+
+      <!-- Directions -->
+      <button id="btn-directions" class="btn-header" disabled>
+        <i class="bi bi-navigation-fill"></i>
+        <span class="btn-label">Directions</span>
+      </button>
+
+      <!-- Reset -->
+      <button id="btn-reset" class="btn-header">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        <span class="btn-label">Reset</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Main Content ──────────────────────────────────── -->
+  <div id="main-content">
+
+    <!-- Sidebar -->
+    <div id="sidebar-wrapper">
+      <div id="sidebar">
+
+        <!-- Sidebar Header -->
+        <div id="sidebar-header">
+          <div id="sidebar-count">
+            <i class="bi bi-people-fill"></i>
+            <span id="sidebar-count-num"></span>
+          </div>
+
+          <!-- Search -->
+          <div class="search-wrapper">
+            <i class="bi bi-search"></i>
+            <input id="search-input" type="text" placeholder="Search agents..." autocomplete="off" />
+          </div>
+
+          <!-- Region Filter -->
+          <select id="region-filter">
+            <option value="">All Regions</option>
+          </select>
+        </div>
+
+        <!-- Agent List (virtual scroll) -->
+        <div id="agent-list-scroll">
+          <div id="agent-list-inner"></div>
+          <div id="no-agents-msg" style="display:none;">No agents found</div>
+        </div>
+
+      </div><!-- /#sidebar -->
+    </div><!-- /#sidebar-wrapper -->
+
+    <!-- Map -->
+    <div id="map-wrapper">
+      <div id="map"></div>
+    </div>
+
+  </div><!-- /#main-content -->
+</div><!-- /#app -->
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- =====================================================
+     Scripts — order matters
+     ===================================================== -->
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Leaflet -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Leaflet MarkerCluster -->
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<!-- Leaflet Routing Machine -->
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+<!-- Agent data -->
+<script src="js/agents.js"></script>
+
+<!-- App logic -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
